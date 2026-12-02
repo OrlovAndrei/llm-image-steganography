@@ -1,0 +1,15 @@
+/.venv/
+/models/
+/outputs/
+/tmp_hf/
+/data/
+/input/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.env
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

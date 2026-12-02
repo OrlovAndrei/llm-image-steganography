@@ -1,0 +1,26 @@
+[project]
+name = "llm-image-steganography"
+version = "0.1.0"
+description = "Local web app for optimizing images to elicit text from LFM3-VL-2B"
+requires-python = ">=3.12"
+dependencies = [
+    "torch>=2.11",
+    "torchvision>=0.26",
+    "transformers>=5.19",
+    "accelerate>=1.10",
+    "bitsandbytes>=0.50",
+    "pillow>=11",
+    "numpy>=2.0",
+]
+
+[[tool.uv.index]]
+name = "pytorch-cu128"
+url = "https://download.pytorch.org/whl/cu128"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu128" }
+torchvision = { index = "pytorch-cu128" }
+
+[tool.uv]
+package = false

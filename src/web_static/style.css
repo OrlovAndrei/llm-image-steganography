@@ -1,0 +1,45 @@
+:root {
+  color-scheme: dark;
+  font: 16px/1.5 system-ui, sans-serif;
+  background: #10151f;
+  color: #eff5ff;
+  --line: #43516a;
+  --muted: #b1bfd5;
+  --train: #6fe4cc;
+  --val: #ffc888;
+}
+* { box-sizing: border-box; }
+body { margin: 0 auto; max-width: 72rem; padding: 2rem clamp(1rem, 4vw, 3rem); }
+header { margin-bottom: 2rem; }
+h1, h2, h3, p { margin: 0 0 .75rem; }
+h1 { font-size: clamp(2rem, 5vw, 3.4rem); letter-spacing: -.045em; }
+h2 { font-size: 1.3rem; }
+h3 { font-size: 1rem; }
+.eyebrow { color: var(--train); letter-spacing: .13em; font-size: .75rem; font-weight: 700; }
+section { border: 1px solid var(--line); border-radius: 16px; background: #192232; padding: clamp(1rem, 3vw, 1.6rem); margin: 1rem 0; }
+.fields, .charts { display: grid; gap: .8rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); }
+.charts { margin: .75rem 0; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); }
+label { display: block; margin-bottom: .6rem; font-weight: 600; min-width: 0; }
+input, select, textarea, button, .button { font: inherit; }
+input, select, textarea { display: block; width: 100%; margin-top: .3rem; border: 1px solid var(--line); border-radius: 8px; padding: .55rem; background: #10151f; color: inherit; }
+textarea { resize: vertical; }
+summary { cursor: pointer; margin: .5rem 0; }
+.actions { display: flex; gap: .6rem; flex-wrap: wrap; margin: .85rem 0; }
+button, .button { display: inline-block; text-decoration: none; border: 1px solid transparent; border-radius: 8px; color: #10151f; background: var(--train); padding: .55rem .85rem; font-weight: 700; cursor: pointer; }
+button.secondary { background: transparent; color: inherit; border-color: var(--line); }
+button:disabled { opacity: .5; cursor: not-allowed; }
+:focus-visible { outline: 2px solid var(--val); outline-offset: 2px; }
+.hint { color: var(--muted); font-size: .88rem; }
+.legend span:first-child { color: var(--train); }
+.legend span:nth-child(2) { color: var(--val); }
+progress { width: 100%; accent-color: var(--train); }
+svg { width: 100%; background: #10151f; border-radius: 8px; color: var(--muted); }
+svg text { fill: currentColor; font-size: 11px; }
+svg line { stroke: var(--line); }
+svg polyline { fill: none; stroke-width: 2; }
+.train-line { stroke: var(--train); color: var(--train); }
+.val-line { stroke: var(--val); color: var(--val); }
+svg circle { fill: currentColor; }
+pre { white-space: pre-wrap; overflow-wrap: anywhere; border: 1px solid var(--line); padding: .65rem; border-radius: 8px; background: #10151f; }
+.error { color: #ffaca8; }
+[hidden] { display: none !important; }

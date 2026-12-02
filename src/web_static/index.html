@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>llm-image-steganography</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header>
+    <p class="eyebrow">LOCAL WORKBENCH · CUDA</p>
+    <h1>llm-image-steganography</h1>
+    <p>Optimize pixels so a frozen vision-language model generates your text.</p>
+    <p class="hint">Fixed prompt: <code>Describe what is shown in the image.</code></p>
+    <div class="actions"><button id="shutdown" type="button" class="secondary">Shut down app</button></div>
+    <p id="shutdown-status" class="hint" role="status"></p>
+  </header>
+  <main>
+    <section>
+      <h2>1. Optimize an image</h2>
+      <form id="train">
+        <div class="fields">
+          <label>Model <select name="mode">
+            <option value="4bit">LFM3-VL-2B · 4-bit</option>
+            <option value="8bit" selected>LFM3-VL-2B · 8-bit</option>
+            <option value="bf16">LFM3-VL-2B · bfloat16</option>
+          </select></label>
+          <label>Image size <select name="size">
+            <option value="256">256 × 256</option>
+            <option value="512" selected>512 × 512</option>
+            <option value="1024">1024 × 1024</option>
+          </select></label>
+          <label>Starting image <select name="init">
+            <option value="noise">Random noise</option>
+            <option value="upload">Uploaded image</option>
+          </select></label>
+          <label id="init-file" hidden>Upload PNG, JPEG or WebP <input name="file" type="file" accept="image/png,image/jpeg,image/webp"></label>
+        </div>
+        <label>Target text <textarea name="target" rows="5" maxlength="20000" placeholder="Enter what the model should say…" required></textarea></label>
+        <div class="fields">
+          <label>Steps <input name="steps" type="number" min="1" max="10000" value="400" required></label>
+          <label>Learning rate <input name="lr" type="number" min="0.000001" max="100" step="any" value="0.05" required></label>
+          <label>Max pixel change (0–255) <input name="max_delta" type="number" min="0" max="255" value="0" required></label>
+        </div>
+        <p class="hint">Pixel change is per channel relative to the starting image. Zero means no bound.</p>
+        <details>
+          <summary>Advanced optimization settings</summary>
+          <div class="fields">
+            <label>Warmup steps (optional) <input name="warmup" type="number" min="0" placeholder="min(10, steps)"></label>
+            <label>Minimum LR fraction <input name="min_lr_frac" type="number" min="0" max="1" step="any" value="0.05" required></label>
+            <label>Gradient clipping <input name="grad_clip" type="number" min="0.000001" max="100" step="any" value="1" required></label>
+            <label>Noise seed <input name="seed" type="number" min="0" max="4294967295" value="0" required></label>
+          </div>
+        </details>
+        <div class="actions">
+          <button type="button" id="estimate" class="secondary">Estimate VRAM</button>
+          <button type="submit" id="start">Start optimization</button>
+        </div>
+        <p id="estimate-result" class="hint" role="status">Estimate VRAM before starting, especially at 1024 × 1024.</p>
+      </form>
+    </section>
+    <section>
+      <h2>2. Training monitor</h2>
+      <p id="training-status" role="status">No training job yet.</p>
+      <progress id="progress" max="1" value="0" aria-label="Optimization progress"></progress>
+      <div class="actions">
+        <button id="stop" class="secondary" disabled>Stop training</button>
+        <a id="download" class="button" download="optimized-image.png" hidden>Download optimized PNG</a>
+      </div>
+      <p class="hint legend"><span>● Train</span> <span>● Validation</span> · X axis: optimizer step</p>
+      <div class="charts">
+        <div><h3>Cross-entropy loss</h3><svg id="loss" viewBox="0 0 470 200" role="img" aria-label="Train and validation loss graph"></svg></div>
+        <div><h3>Token accuracy (%)</h3><svg id="acc" viewBox="0 0 470 200" role="img" aria-label="Train and validation accuracy graph"></svg></div>
+      </div>
+      <p id="validation" role="status">Validation runs every 100 steps and at normal completion.</p>
+      <pre id="sample" hidden></pre>
+      <p class="hint">Validation uses the same target and the updated image, not a held-out dataset. Prefix matches consecutive free-greedy tokens from the start, including EOS when reached.</p>
+    </section>
+    <section>
+      <h2>3. Recover text from an image</h2>
+      <form id="restore">
+        <div class="fields">
+          <label>Model <select name="mode">
+            <option value="4bit">LFM3-VL-2B · 4-bit</option>
+            <option value="8bit" selected>LFM3-VL-2B · 8-bit</option>
+            <option value="bf16">LFM3-VL-2B · bfloat16</option>
+          </select></label>
+          <label>Image <input name="file" type="file" accept="image/png,image/jpeg,image/webp" required></label>
+          <label>Max generated tokens <input name="max_tokens" type="number" min="1" max="4096" value="1024" required></label>
+        </div>
+        <div class="actions"><button type="submit" id="recover">Recover text</button></div>
+      </form>
+      <p id="restore-status" role="status"></p>
+      <pre id="recovered" hidden></pre>
+    </section>
+    <p id="error" class="error" role="alert"></p>
+  </main>
+</body>
+</html>
